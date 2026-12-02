@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille technologique : les passkeys · Daniel Ciaba</title>
+<meta name="description" content="Veille technologique BTS SIO : les passkeys (clés d'accès), la fin des mots de passe ?">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Space+Grotesk:wght@700&display=swap">
+<style>
+  /* Même charte que la page d'accueil du portfolio */
+  :root {
+    --bg: #f3f7fb; --surface: #fff; --ink: #10223a; --muted: #55657a;
+    --line: #d5e0ec; --accent: #1f8fd0; --sky: #4fb3e8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0c1726; --surface: #13233a; --ink: #e4edf7; --muted: #98a9bf; --line: #24395a; --accent: #5cbcf0; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 "IBM Plex Sans", system-ui, sans-serif; }
+  .hero { background: var(--sky); color: #10223a; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 16px; }
+  .eyebrow { font: 500 13px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+  .retour { color: #10223a; font-size: 14px; }
+  h1 { font: 700 clamp(28px, 5.5vw, 42px)/1.1 "Space Grotesk", sans-serif; margin: 8px 0 12px; }
+  .hero p { margin: 0; max-width: 62ch; }
+  h2 { font: 700 22px "Space Grotesk", sans-serif; margin: 40px 0 12px; }
+  h3 { font-size: 17px; margin: 24px 0 8px; }
+  a { color: var(--accent); }
+  .sommaire { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
+  .sommaire ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  .probleme { background: var(--surface); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 0 8px 8px 0; }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  code { font: 500 14px "IBM Plex Mono", monospace; background: var(--surface); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; }
+  .etapes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding: 0; list-style: none; counter-reset: e; }
+  .etapes li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; counter-increment: e; }
+  .etapes li::before { content: "Étape " counter(e); display: block; font: 500 12px "IBM Plex Mono", monospace; color: var(--accent); }
+  .note { color: var(--muted); font-size: 14px; }
+  .sources li { margin-bottom: 4px; word-break: break-word; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; margin-top: 40px; }
+  @media (max-width: 600px) { .sommaire ol { columns: 1; } }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <a class="retour" href="../">← Retour au portfolio</a><br><br>
+      <span class="eyebrow">Veille technologique · BTS SIO</span>
+      <h1>Les passkeys : la fin des mots de passe ?</h1>
+      <p>Comment les clés d'accès remplacent peu à peu le mot de passe, et ce que ça change pour un technicien informatique. Mise à jour : décembre 2026.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="sommaire" aria-label="Sommaire">
+      <ol>
+        <li><a href="#pourquoi">Pourquoi ce sujet</a></li>
+        <li><a href="#methode">Ma méthode de veille</a></li>
+        <li><a href="#probleme">Le problème du mot de passe</a></li>
+        <li><a href="#passkey">C'est quoi une passkey ?</a></li>
+        <li><a href="#comparatif">Comparatif</a></li>
+        <li><a href="#adoption">Où en est l'adoption ?</a></li>
+        <li><a href="#limites">Les limites</a></li>
+        <li><a href="#sio">Impact pour un technicien SIO</a></li>
+        <li><a href="#demo">Démonstration</a></li>
+        <li><a href="#analyse">Mon analyse</a></li>
+        <li><a href="#journal">Journal de veille</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="pourquoi">1. Pourquoi ce sujet</h2>
+    <p>Tout le monde a des dizaines de mots de passe, souvent les mêmes, souvent trop simples. En support informatique, une grosse partie des demandes, ce sont des oublis et des réinitialisations. Et côté sécurité, le mot de passe reste la porte d'entrée préférée des attaquants.</p>
+    <p>Depuis quelque temps, le message « Créer une clé d'accès » apparaît partout (Google, Microsoft, Amazon…). J'ai voulu comprendre ce que c'est, comment ça marche techniquement, et si c'est vraiment la fin du mot de passe ou juste un effet de mode.</p>
+    <p class="probleme"><strong>Problématique :</strong> les passkeys peuvent-elles remplacer définitivement le mot de passe, et qu'est-ce que ça change pour les entreprises et les utilisateurs ?</p>
+
+    <h2 id="methode">2. Ma méthode de veille</h2>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Outil</th><th>Ce que je suis</th><th>Fréquence</th></tr>
+        <tr><td>Flux RSS (Feedly)</td><td>FIDO Alliance, blog sécurité Microsoft, Google Security, Bitwarden</td><td>Tous les jours</td></tr>
+        <tr><td>Google Alerts</td><td>« passkey », « clé d'accès », « FIDO2 », « WebAuthn »</td><td>Quotidien</td></tr>
+        <tr><td>LinkedIn</td><td>FIDO Alliance, CNIL, ANSSI, experts cybersécurité</td><td>Plusieurs fois par semaine</td></tr>
+        <tr><td>Presse tech</td><td>Clubic, Heise, The Hacker News, 9to5Mac, Futura</td><td>Hebdomadaire</td></tr>
+        <tr><td>Sources officielles</td><td>fidoalliance.org, cnil.fr, cyber.gouv.fr</td><td>À chaque annonce</td></tr>
+        <tr><td>Tests pratiques</td><td>webauthn.io, passkeys sur mes propres comptes</td><td>À chaque nouveauté</td></tr>
+      </table>
+    </div>
+    <p>Pour chaque info : <strong>qui</strong> le dit, <strong>est-ce recoupé</strong> ailleurs, et <strong>quel impact</strong> concret pour un technicien ou un utilisateur.</p>
+
+    <h2 id="probleme">3. Le problème : le mot de passe est le maillon faible</h2>
+    <ul>
+      <li><strong>Il est volé.</strong> Selon le rapport Verizon DBIR 2025, les identifiants volés sont le premier point d'entrée des attaquants : 22 % des fuites de données.</li>
+      <li><strong>Il est attaqué en masse.</strong> Microsoft a observé 7 000 attaques de mots de passe par seconde en 2024, plus du double de 2023.</li>
+      <li><strong>Il coûte en support.</strong> Oublis, comptes bloqués, réinitialisations : c'est une des demandes les plus fréquentes au helpdesk.</li>
+      <li><strong>En France aussi.</strong> La CNIL indique qu'environ 60 % des notifications de violation reçues depuis 2021 sont liées à du piratage.</li>
+    </ul>
+    <p>Le fond du problème : un mot de passe est un <strong>secret partagé</strong>. Je le connais, le serveur le stocke, et si je le tape sur un faux site, l'attaquant l'a aussi.</p>
+
+    <h2 id="passkey">4. C'est quoi une passkey ?</h2>
+    <p>Une passkey (« clé d'accès ») est un identifiant basé sur la <strong>cryptographie à clé publique</strong>, défini par les standards <strong>FIDO2 / WebAuthn</strong> de la FIDO Alliance, dont font partie Apple, Google et Microsoft.</p>
+    <ol class="etapes">
+      <li><strong>Création.</strong> Mon appareil génère une paire de clés. La clé privée reste chez moi, le site ne reçoit que la clé publique.</li>
+      <li><strong>Connexion.</strong> Le site envoie un défi aléatoire. Mon appareil le signe avec la clé privée après déverrouillage (empreinte, visage ou PIN).</li>
+      <li><strong>Vérification.</strong> Le site vérifie la signature avec la clé publique. Si elle est valide, je suis connecté.</li>
+    </ol>
+    <ul>
+      <li><strong>Rien de secret n'est stocké chez le site</strong> : en cas de piratage, l'attaquant ne récupère que des clés publiques, inutiles pour se connecter.</li>
+      <li><strong>Anti-phishing par conception</strong> : la passkey est liée au nom de domaine exact, elle ne fonctionne pas sur un faux site.</li>
+      <li><strong>La biométrie ne quitte jamais l'appareil</strong> : elle sert seulement à déverrouiller la clé localement.</li>
+      <li><strong>Deux facteurs en un</strong> : ce que je possède (l'appareil) et ce que je suis ou sais (empreinte ou PIN).</li>
+    </ul>
+
+    <h2 id="comparatif">5. Comparatif</h2>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Critère</th><th>Mot de passe</th><th>Mot de passe + SMS</th><th>Passkey</th></tr>
+        <tr><td>Résiste au phishing</td><td>Non</td><td>Non</td><td>Oui</td></tr>
+        <tr><td>Exploitable si la base du site fuite</td><td>Oui</td><td>En partie</td><td>Non</td></tr>
+        <tr><td>Réutilisable sur plusieurs sites</td><td>Oui (gros risque)</td><td>Oui</td><td>Non, une clé par site</td></tr>
+        <tr><td>À mémoriser</td><td>Oui</td><td>Oui</td><td>Non</td></tr>
+        <tr><td>Rapidité</td><td>Moyenne</td><td>Lente</td><td>Rapide (un geste)</td></tr>
+        <tr><td>Dépend de l'appareil</td><td>Non</td><td>Oui</td><td>Oui, mais synchronisable</td></tr>
+      </table>
+    </div>
+
+    <h2 id="adoption">6. Où en est l'adoption ?</h2>
+    <ul>
+      <li><strong>Google</strong> fait de la passkey sa méthode de connexion par défaut fin 2023.</li>
+      <li><strong>Microsoft</strong> : depuis le 1er mai 2025, les nouveaux comptes sont « sans mot de passe par défaut ».</li>
+      <li><strong>Apple</strong> : avec iOS 26, on peut exporter et importer ses passkeys vers un autre gestionnaire grâce au <strong>Credential Exchange Protocol (CXP)</strong>. Android a suivi en 2026.</li>
+    </ul>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Date</th><th>Chiffre (FIDO Alliance)</th></tr>
+        <tr><td>Mai 2026</td><td>~5 milliards de passkeys en circulation</td></tr>
+        <tr><td>Octobre 2026</td><td>~7 milliards de passkeys</td></tr>
+        <tr><td>2025 → 2026</td><td>Part des connexions avec passkey : de 26 % à 36 %</td></tr>
+      </table>
+    </div>
+    <p class="note">Ces chiffres viennent de la FIDO Alliance, qui fait la promotion des passkeys : à prendre avec un peu de recul, même s'ils montrent une vraie tendance.</p>
+
+    <h2 id="limites">7. Les limites</h2>
+    <ul>
+      <li><strong>Perte de l'appareil</strong> : sans synchronisation, la récupération du compte peut être compliquée, et la solution de secours est souvent… un mot de passe ou un SMS.</li>
+      <li><strong>Les sites gardent le mot de passe en premier</strong> : certains le proposent encore avant la passkey, même à ceux qui en ont une.</li>
+      <li><strong>Dépendance aux géants</strong> : les passkeys sont souvent stockées chez Apple, Google ou Microsoft. CXP corrige en partie ce problème.</li>
+      <li><strong>Les banques françaises avancent lentement</strong> : elles s'appuient surtout sur leurs propres applications pour l'authentification forte (DSP2).</li>
+      <li><strong>En entreprise</strong> : postes partagés, vieux logiciels incompatibles FIDO2, utilisateurs à former.</li>
+    </ul>
+
+    <h2 id="sio">8. Ce que ça change pour un technicien SIO</h2>
+    <h3>Option SISR</h3>
+    <ol>
+      <li>Activer l'authentification sans mot de passe dans l'annuaire (Windows Hello Entreprise, passkeys dans Microsoft Entra ID).</li>
+      <li>Fournir des clés de sécurité physiques (type YubiKey) aux administrateurs et pour les postes partagés.</li>
+      <li>Revoir la procédure de récupération : que fait le helpdesk si un salarié perd son téléphone ?</li>
+      <li>Former et accompagner les utilisateurs, souvent le vrai frein.</li>
+    </ol>
+    <h3>Option SLAM</h3>
+    <ol>
+      <li>Utiliser l'API WebAuthn du navigateur : <code>navigator.credentials.create()</code> pour créer, <code>navigator.credentials.get()</code> pour se connecter.</li>
+      <li>S'appuyer sur une bibliothèque reconnue côté serveur plutôt que tout recoder.</li>
+      <li>Proposer la passkey en premier sur l'écran de connexion, avec un parcours de secours sécurisé.</li>
+    </ol>
+
+    <h2 id="demo">9. Démonstration</h2>
+    <ol>
+      <li>Sur <a href="https://webauthn.io" target="_blank" rel="noopener">webauthn.io</a>, créer un compte test avec une passkey, puis se reconnecter : pas de mot de passe, juste l'empreinte ou le PIN.</li>
+      <li>Montrer la page de gestion des clés d'accès d'un compte Google ou Microsoft.</li>
+      <li>Expliquer ce qui se passe en coulisses : défi, signature, clé publique.</li>
+    </ol>
+
+    <h2 id="analyse">10. Mon analyse</h2>
+    <p>La passkey règle les deux plus gros problèmes du mot de passe : le <strong>phishing</strong> et la <strong>réutilisation</strong>. Et contrairement à beaucoup de solutions de sécurité, elle est <strong>plus simple</strong> pour l'utilisateur. C'est rare, et c'est pour ça que l'adoption décolle.</p>
+    <p>Je ne pense pas pour autant que le mot de passe va disparaître du jour au lendemain. Tant que les sites le gardent comme solution de secours, les attaquants viseront cette porte-là. Le vrai changement viendra avec les comptes 100 % sans mot de passe, comme Microsoft commence à le faire.</p>
+    <p>Ce que je continue à suivre : l'arrivée des passkeys dans les banques françaises, la généralisation de l'import/export (CXP), les recommandations de la CNIL et de l'ANSSI, et l'usage en entreprise.</p>
+
+    <h2 id="journal">11. Journal de veille</h2>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Date</th><th>Événement</th><th>Pourquoi c'est important</th></tr>
+        <tr><td>Fin 2023</td><td>Google passe la passkey par défaut</td><td>Premier géant à basculer</td></tr>
+        <tr><td>Avril 2025</td><td>Verizon DBIR 2025 : 22 % des fuites via identifiants volés</td><td>Le mot de passe reste le maillon faible</td></tr>
+        <tr><td>01/05/2025</td><td>Microsoft : nouveaux comptes sans mot de passe</td><td>Le mot de passe devient l'exception</td></tr>
+        <tr><td>06/2025</td><td>Apple annonce l'export/import de passkeys</td><td>Réponse à la dépendance aux plateformes</td></tr>
+        <tr><td>09/2025</td><td>iOS 26 avec le Credential Exchange Protocol</td><td>Les passkeys deviennent transférables</td></tr>
+        <tr><td>07/05/2026</td><td>FIDO Alliance : ~5 milliards de passkeys</td><td>Adoption massive</td></tr>
+        <tr><td>07/2026</td><td>Android supporte l'import/export (CXP)</td><td>Portabilité sur les deux grands mobiles</td></tr>
+        <tr><td>10/2026</td><td>Passkey Index : 36 % des connexions, ~7 milliards</td><td>On passe à l'usage réel</td></tr>
+      </table>
+    </div>
+
+    <h2 id="sources">12. Sources</h2>
+    <ul class="sources">
+      <li><a href="https://fidoalliance.org/fido-alliance-reports-accelerating-global-passkey-adoption-on-world-passkey-day-2026/" target="_blank" rel="noopener">FIDO Alliance – World Passkey Day 2026</a></li>
+      <li><a href="https://fidoalliance.org/passkey-index-2026/" target="_blank" rel="noopener">FIDO Alliance – Passkey Index 2026</a></li>
+      <li><a href="https://cnil.fr/fr/mot-de-passe" target="_blank" rel="noopener">CNIL – Recommandations mots de passe</a></li>
+      <li><a href="https://www.verizon.com/business/resources/articles/credential-stuffing-attacks-2025-dbir-research/" target="_blank" rel="noopener">Verizon – Recherche DBIR 2025</a></li>
+      <li><a href="https://www.microsoft.com/security/blog/2025/05/01/pushing-passkeys-forward-microsofts-latest-updates-for-simpler-safer-sign-ins" target="_blank" rel="noopener">Microsoft Security Blog – Pushing passkeys forward</a></li>
+      <li><a href="https://bitwarden.com/blog/security-vendors-join-forces-to-make-passkeys-more-portable-for-everyone/" target="_blank" rel="noopener">Bitwarden – Portabilité des passkeys (CXP)</a></li>
+      <li><a href="https://thehackernews.com/2025/05/microsoft-sets-passkeys-default-for-new.html" target="_blank" rel="noopener">The Hacker News – Microsoft Makes Passkeys Default</a></li>
+      <li><a href="https://heise.de/-10452032" target="_blank" rel="noopener">Heise – Apple promet l'export des passkeys</a></li>
+      <li><a href="https://9to5mac.com/2025/06/13/ios-26-passkeys-password-transfer/" target="_blank" rel="noopener">9to5Mac – iOS 26 passkeys transfer</a></li>
+      <li><a href="https://www.helpnetsecurity.com/2025/04/23/verizon-2025-data-breach-investigations-report-dbir/" target="_blank" rel="noopener">Help Net Security – DBIR 2025</a></li>
+      <li><a href="https://www.futura-sciences.com/tech/questions-reponses/cybersecurite-devriez-vous-abandonner-vos-mots-passe-passkeys-avant-vous-faire-pirater-25507/" target="_blank" rel="noopener">Futura – Abandonner ses mots de passe pour les passkeys</a></li>
+      <li><a href="https://webauthn.io" target="_blank" rel="noopener">webauthn.io – outil de démonstration</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Daniel Ciaba · BTS SIO · ciaba7013@gmail.com ·
+      <a href="https://www.linkedin.com/in/daniel-ciaba-256796448/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </footer>
+</body>
+</html>
